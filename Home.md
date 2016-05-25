@@ -95,7 +95,8 @@ The main application have 4 threads running in parallel. One thread is for loop 
 ```
 vll <gain value>
 ```
-For detailed command list, just type help in the console. It will show the 
+For detailed command list, just type help in the console. It will show the list of commands and the description
+
 ---
 ## Conclusion
 This is conclusion
