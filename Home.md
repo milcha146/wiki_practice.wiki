@@ -91,6 +91,10 @@ Later we added mixer, filter and volume control IP blocks. here we need to read 
 
 
 ## Application Functionality Usage
+The following step are needed to run the application:
+* Prepare the SD card with the necessary files.
+* Boot the board and connect the serial console.
+* Mount 
 The main application have 4 threads running in parallel. One thread is for loop back, two threads are for network stream reader and writer and fourth thread is for user interface control. when the application starts it shows simple ui of status of the filter types and the volume gain value of both streams and both channels. the user can control the app using the specific commands. for example if you want to control the volume of left channel of loop back the  the command is as follows
 ```
 vll <gain value>
@@ -99,10 +103,17 @@ For detailed command list, just type help in the console. It will show the list 
 
 ---
 ## Conclusion
-This is conclusion
+This Project gives us deep knowledge of SOC blocks and the custom IPs with device tree bindings and the AXI bus architectures. Initially we faced troubles with Vivado. Later we started using the lab's vivado which is working properly. We also noticed that it is better to have automated build system instead of compiling every module individually. UIO drivers are used mostly to test the gadget drivers and it is not the best choice for platform drivers. For example in loop-back driver we are reading the data from user space and writing the data again from user space. This mechanism adds system call overhead to the driver. If we write kernel level platform driver we can simple loop back from kernel level register mappings with out system call overhead.
 
 ---
 
 ## References
-This is references
+* Lab Tutorials and additional meterials
+* [http://www.fpgadeveloper.com/2014/08/creating-a-custom-ip-block-in-vivado.html](http://www.fpgadeveloper.com/2014/08/creating-a-custom-ip-block-in-vivado.html)
+* [http://zedboard.org/content/creating-custom-peripheral](http://zedboard.org/content/creating-custom-peripheral)
+* [http://architechboards.org/trainings/training-courses](http://architechboards.org/trainings/training-courses)
+* [https://lwn.net/Kernel/](https://lwn.net/Kernel/)
+* [https://www.kernel.org/doc/htmldocs/uio-howto/](https://www.kernel.org/doc/htmldocs/uio-howto/)
+* [https://lwn.net/Articles/232575/](https://lwn.net/Articles/232575/)
+
 ***
